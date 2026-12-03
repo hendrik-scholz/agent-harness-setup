@@ -9,6 +9,8 @@ RUN mkdir -p /home/vibe/.vibe
 
 # additional tools
 RUN apk add --no-cache git
+# uncomment the following line to install additional tools for https://www.bmadcode.com/method, https://github.com/bmad-code-org/bmad-method
+# RUN apk add --no-cache bash nodejs npm uv
 
 # additional files
 ADD config.toml /home/vibe/.vibe

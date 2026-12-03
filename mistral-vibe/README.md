@@ -1,5 +1,7 @@
 # Building the Docker image
 
+Check the Dockerfile before building the Docker image. Edit the Dockerfile to customize the resulting Docker image.
+
 ```bash
 docker build -t vibe:2.25.0 .
 ```
