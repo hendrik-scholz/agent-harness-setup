@@ -1,7 +1,7 @@
 FROM alpine:3.24.4
 
 RUN apk add --no-cache fd nodejs npm ripgrep tzdata && \
-    npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.7.0 && \
+    npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && \
     npm cache clean --force
 
 RUN adduser -h /home/pi -D pi
