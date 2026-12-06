@@ -1,16 +1,16 @@
-FROM python:3.14.10-alpine3.24
+FROM debian:bookworm-slim
 
-RUN pip install --upgrade pip && \
-    pip install mistral-vibe==2.25.0 # https://github.com/mistralai/mistral-vibe/issues/1194
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
-RUN adduser -h /home/vibe -D vibe
-RUN addgroup vibe vibe
-RUN mkdir -p /home/vibe/.vibe
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash ca-certificates curl git libatomic1 && \
+    rm -rf /var/lib/apt/lists/*
 
 # additional tools
-RUN apk add --no-cache git
-# uncomment the following line to install additional tools for https://www.bmadcode.com/method, https://github.com/bmad-code-org/bmad-method
-# RUN apk add --no-cache bash nodejs npm uv
+# none
+    
+RUN adduser vibe
+RUN mkdir -p /home/vibe/.vibe
 
 # additional files
 ADD config.toml /home/vibe/.vibe
@@ -20,4 +20,12 @@ USER vibe
 
 WORKDIR /home/vibe
 
-CMD ["/bin/sh"]
+# Uncomment the following lines to install Node.js. Node.js is a prerequisite for the BMad Method https://www.bmadcode.com/method.
+#RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash && \
+#    \. "$HOME/.nvm/nvm.sh" && \
+#    nvm install 26
+
+RUN uv tool install --python 3.14 mistral-vibe==3.2.1
+ENV PATH="/home/vibe/.local/bin:/home/vibe/.local/share/uv/python/cpython-3.14-linux-x86_64-gnu/bin:$PATH"
+
+CMD ["/bin/bash"]
