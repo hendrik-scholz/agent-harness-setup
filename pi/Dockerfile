@@ -1,6 +1,6 @@
 FROM alpine:3.24.4
 
-RUN apk add --no-cache fd nodejs npm ripgrep tzdata && \
+RUN apk add --no-cache curl fd nodejs npm ripgrep tzdata && \
     npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0 && \
     npm cache clean --force
 
@@ -10,8 +10,6 @@ RUN mkdir -p /home/pi/.pi/agent
 
 # additional tools
 RUN apk add --no-cache git
-# Uncomment the following line to install additional tools for OpenSpec https://openspec.dev/.
-# RUN apk add --no-cache curl
 # Uncomment the following line to install additional tools for the BMad Method https://www.bmadcode.com/method.
 # RUN apk add --no-cache bash python3 uv
 
@@ -29,6 +27,10 @@ RUN pi install npm:pi-context-view
 # Uncomment one of the following lines to add subagent functionality.
 # RUN pi install npm:pi-subagents
 # RUN pi install npm:pi-sub-agent
+
+# Uncomment the following lines to install additional tools for OpenSpec https://openspec.dev/.
+# RUN curl -fsSL https://openspec.dev/cli/install.sh | sh
+# ENV PATH="/home/pi/.local/bin:$PATH"
 
 WORKDIR /home/pi
 
